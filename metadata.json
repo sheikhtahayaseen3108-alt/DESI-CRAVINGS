@@ -1,0 +1,6 @@
+{
+  "name": "DESI CRAVINGS",
+  "description": "Desi Taste, Best Quality. Order authentic BBQ, kababs, malai boti, shawarma, burgers, paratha rolls, and sharing deals from Desi Cravings Lahore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
