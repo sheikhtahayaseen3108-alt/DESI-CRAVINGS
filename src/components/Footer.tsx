@@ -1,9 +1,11 @@
 import React from 'react';
-import { Facebook, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, History, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { restaurantConfig } from '../config/restaurant';
+import { useCart } from '../context/CartContext';
 import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export const Footer: React.FC = () => {
+  const { openOrders, recentOrders } = useCart();
   const quickWhatsAppUrl = getWhatsAppUrl(
     `Assalam-o-Alaikum ${restaurantConfig.brandName}! I would like to place an order.`
   );
@@ -83,9 +85,24 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#reviews" className="text-stone-400 transition-colors hover:text-gold-400">
+                  Customer Reviews
+                </a>
+              </li>
+              <li>
                 <a href="#special-package" className="text-stone-400 transition-colors hover:text-gold-400">
                   Satrangi Platter
                 </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openOrders}
+                  className="inline-flex items-center gap-1.5 text-gold-400 transition-colors hover:text-amber-300 cursor-pointer"
+                >
+                  <History className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="tabular-nums">Recent Orders ({recentOrders.length})</span>
+                </button>
               </li>
             </ul>
           </div>

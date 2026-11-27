@@ -7,6 +7,7 @@ import { restaurantConfig } from '../config/restaurant';
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Our Menu', href: '#menu' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Students Deals', href: '#students-deals' },
   { label: 'Friends Deals', href: '#friends-deals' },
   { label: 'Family Deals', href: '#family-deals' },

@@ -1,12 +1,35 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { restaurantConfig } from '../config/restaurant';
-import type { CartItem, Deal, MenuItem, MenuVariant } from '../types/menu';
+import type {
+  CartItem,
+  Deal,
+  MenuItem,
+  MenuVariant,
+  OrderDetails,
+  PastOrder,
+  SavedCustomerProfile,
+} from '../types/menu';
 
 const CART_STORAGE_KEY = 'desi_cravings_cart_v1';
+const ORDERS_STORAGE_KEY = 'desi_cravings_recent_orders_v1';
+const PROFILE_STORAGE_KEY = 'desi_cravings_customer_profile_v1';
+
+const DEFAULT_PROFILE: SavedCustomerProfile = {
+  customerName: '',
+  phone: '',
+  orderType: 'delivery',
+  address: '',
+  paymentMethod: 'Cash on Delivery',
+};
+
+export type DrawerTab = 'cart' | 'orders';
 
 interface CartContextValue {
   items: CartItem[];
+  recentOrders: PastOrder[];
+  customerProfile: SavedCustomerProfile;
   isCartOpen: boolean;
+  drawerTab: DrawerTab;
   totalItemsCount: number;
   subtotal: number;
   deliveryCharges: number;
@@ -14,31 +37,56 @@ interface CartContextValue {
   hasUnpricedItems: boolean;
   lastAddedLabel: string | null;
   openCart: () => void;
+  openOrders: () => void;
+  setDrawerTab: (tab: DrawerTab) => void;
   closeCart: () => void;
   addMenuItem: (item: MenuItem, quantity: number, variant?: MenuVariant) => void;
   addDeal: (deal: Deal, quantity: number) => void;
   updateQuantity: (cartKey: string, nextQuantity: number) => void;
   removeItem: (cartKey: string) => void;
   clearCart: () => void;
+  saveCustomerProfile: (profile: SavedCustomerProfile) => void;
+  recordOrder: (
+    orderDetails: OrderDetails,
+    whatsappMessage: string,
+    whatsappUrl: string
+  ) => PastOrder;
+  reorderPastOrder: (orderId: string) => void;
+  deletePastOrder: (orderId: string) => void;
+  clearOrderHistory: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function loadInitialCart(): CartItem[] {
-  if (typeof window === 'undefined') return [];
+function loadStorage<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined') return fallback;
   try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>(loadInitialCart);
+  const [items, setItems] = useState<CartItem[]>(() => {
+    const loaded = loadStorage<CartItem[]>(CART_STORAGE_KEY, []);
+    return Array.isArray(loaded) ? loaded : [];
+  });
+
+  const [recentOrders, setRecentOrders] = useState<PastOrder[]>(() => {
+    const loaded = loadStorage<PastOrder[]>(ORDERS_STORAGE_KEY, []);
+    return Array.isArray(loaded) ? loaded : [];
+  });
+
+  const [customerProfile, setCustomerProfile] = useState<SavedCustomerProfile>(() => {
+    const loaded = loadStorage<Partial<SavedCustomerProfile>>(PROFILE_STORAGE_KEY, {});
+    return { ...DEFAULT_PROFILE, ...loaded };
+  });
+
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<DrawerTab>('cart');
   const [lastAddedLabel, setLastAddedLabel] = useState<string | null>(null);
 
   useEffect(() => {
@@ -48,6 +96,22 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Ignore storage quota errors in restricted browsing modes
     }
   }, [items]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(recentOrders));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [recentOrders]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(customerProfile));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [customerProfile]);
 
   useEffect(() => {
     if (!lastAddedLabel) return;
@@ -158,20 +222,101 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { totalItemsCount, subtotal, deliveryCharges, total, hasUnpricedItems };
   }, [items]);
 
+  const saveCustomerProfile = (profile: SavedCustomerProfile) => {
+    setCustomerProfile(profile);
+  };
+
+  const recordOrder = (
+    orderDetails: OrderDetails,
+    whatsappMessage: string,
+    whatsappUrl: string
+  ): PastOrder => {
+    const newOrder: PastOrder = {
+      id: `DC-${Math.floor(1000 + Math.random() * 9000)}`,
+      createdAt: new Date().toISOString(),
+      items: items.map((entry) => ({ ...entry })),
+      subtotal: totals.subtotal,
+      deliveryCharges: totals.deliveryCharges,
+      total: totals.total,
+      orderDetails: { ...orderDetails },
+      whatsappMessage,
+      whatsappUrl,
+    };
+
+    setRecentOrders((prev) => [newOrder, ...prev].slice(0, 25));
+    setCustomerProfile({
+      customerName: orderDetails.customerName.trim(),
+      phone: orderDetails.phone.trim(),
+      orderType: orderDetails.orderType,
+      address: orderDetails.address.trim(),
+      paymentMethod: orderDetails.paymentMethod,
+    });
+
+    return newOrder;
+  };
+
+  const reorderPastOrder = (orderId: string) => {
+    const target = recentOrders.find((order) => order.id === orderId);
+    if (!target) return;
+
+    setItems((prev) => {
+      const next = [...prev];
+      for (const pastItem of target.items) {
+        const existingIdx = next.findIndex((entry) => entry.cartKey === pastItem.cartKey);
+        if (existingIdx >= 0) {
+          next[existingIdx] = {
+            ...next[existingIdx],
+            quantity: next[existingIdx].quantity + pastItem.quantity,
+          };
+        } else {
+          next.push({ ...pastItem });
+        }
+      }
+      return next;
+    });
+
+    setDrawerTab('cart');
+    setLastAddedLabel(`Reordered ${target.id}`);
+  };
+
+  const deletePastOrder = (orderId: string) => {
+    setRecentOrders((prev) => prev.filter((order) => order.id !== orderId));
+  };
+
+  const clearOrderHistory = () => {
+    setRecentOrders([]);
+  };
+
   return (
     <CartContext.Provider
       value={{
         items,
+        recentOrders,
+        customerProfile,
         isCartOpen,
+        drawerTab,
         ...totals,
         lastAddedLabel,
-        openCart: () => setIsCartOpen(true),
+        openCart: () => {
+          setDrawerTab('cart');
+          setIsCartOpen(true);
+        },
+        openOrders: () => {
+          setDrawerTab('orders');
+          setIsCartOpen(true);
+        },
+        setDrawerTab,
         closeCart: () => setIsCartOpen(false),
         addMenuItem,
         addDeal,
         updateQuantity,
         removeItem,
         clearCart,
+        saveCustomerProfile,
+        recordOrder,
+        reorderPastOrder,
+        deletePastOrder,
+        clearOrderHistory,
       }}
     >
       {children}

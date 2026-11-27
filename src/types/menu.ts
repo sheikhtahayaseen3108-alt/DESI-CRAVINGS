@@ -78,3 +78,34 @@ export interface OrderDetails {
   paymentMethod: PaymentMethod;
   specialInstructions: string;
 }
+
+export interface SavedCustomerProfile {
+  customerName: string;
+  phone: string;
+  orderType: OrderType;
+  address: string;
+  paymentMethod: PaymentMethod;
+}
+
+export interface PastOrder {
+  id: string;
+  createdAt: string;
+  items: CartItem[];
+  subtotal: number;
+  deliveryCharges: number;
+  total: number;
+  orderDetails: OrderDetails;
+  whatsappMessage: string;
+  whatsappUrl: string;
+}
+
+export interface CustomerReview {
+  id: string;
+  customerName: string;
+  area: string;
+  dishOrdered: string;
+  categoryTag: 'BBQ & Kababs' | 'Rolls & Shawarma' | 'Burgers' | 'Deals';
+  rating: number;
+  dateLabel: string;
+  comment: string;
+}

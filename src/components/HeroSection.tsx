@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDownRight, Flame, MapPin, PhoneCall, ShoppingBag } from 'lucide-react';
+import { ArrowDownRight, Flame, History, MapPin, PhoneCall, ShoppingBag } from 'lucide-react';
 import { restaurantConfig } from '../config/restaurant';
 import { useCart } from '../context/CartContext';
 
@@ -9,7 +9,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ heroImage }) => {
-  const { openCart, totalItemsCount } = useCart();
+  const { openCart, openOrders, totalItemsCount, recentOrders } = useCart();
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 700], [0, 90]);
   const bgScale = useTransform(scrollY, [0, 700], [1.03, 1.12]);
@@ -136,6 +136,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heroImage }) => {
                   WhatsApp: {restaurantConfig.primaryPhoneDisplay} ({restaurantConfig.contactPerson})
                 </span>
               </span>
+              <button
+                type="button"
+                onClick={openOrders}
+                className="inline-flex items-center gap-1.5 text-gold-400 transition-colors hover:text-amber-300 cursor-pointer"
+              >
+                <History className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="tabular-nums">Recent Orders ({recentOrders.length})</span>
+              </button>
             </motion.div>
           </div>
 

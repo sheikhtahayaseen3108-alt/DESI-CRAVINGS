@@ -5,6 +5,7 @@ import { SplashLoader } from './components/SplashLoader';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MenuSection } from './components/MenuSection';
+import { CustomerReviewsSection } from './components/CustomerReviewsSection';
 import { DealsSections } from './components/DealsSections';
 import { AboutAndContact } from './components/AboutAndContact';
 import { Footer } from './components/Footer';
@@ -20,6 +21,7 @@ export default function App() {
           <main>
             <HeroSection heroImage={BRAND_IMAGES.heroFeast} />
             <MenuSection />
+            <CustomerReviewsSection />
             <DealsSections />
             <AboutAndContact />
           </main>

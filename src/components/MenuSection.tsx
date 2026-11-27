@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Minus, Plus, Search, ShoppingBag, Zap } from 'lucide-react';
+import { History, Minus, Plus, Search, ShoppingBag, Zap } from 'lucide-react';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menuData';
 import type { MenuCategory, MenuItem } from '../types/menu';
 import { useCart } from '../context/CartContext';
@@ -154,6 +154,7 @@ const MenuCard: React.FC<MenuCardProps> = ({ item }) => {
 };
 
 export const MenuSection: React.FC = () => {
+  const { recentOrders, openOrders } = useCart();
   const [activeCategory, setActiveCategory] = useState<'All' | MenuCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -188,20 +189,32 @@ export const MenuSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full lg:w-72">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search kabab, burger, roll..."
-              aria-label="Search menu items"
-              className="h-11 w-full rounded-xl border border-white/15 bg-charcoal-900 pl-10 pr-4 text-sm text-white placeholder:text-stone-500 focus:border-gold-400 focus:outline-none"
-            />
+          {/* Search & Recent Orders Mini-Dashboard Trigger */}
+          <div className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
+            <div className="relative w-full sm:w-64 lg:w-72">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search kabab, burger, roll..."
+                aria-label="Search menu items"
+                className="h-11 w-full rounded-xl border border-white/15 bg-charcoal-900 pl-10 pr-4 text-sm text-white placeholder:text-stone-500 focus:border-gold-400 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={openOrders}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-charcoal-900 px-4 text-xs font-semibold text-stone-200 transition-colors hover:border-gold-400/50 hover:text-gold-400 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <History className="h-4 w-4 text-gold-400 shrink-0" aria-hidden="true" />
+              <span>Recent Orders</span>
+              <span className="tabular-nums text-gold-400">({recentOrders.length})</span>
+            </button>
           </div>
         </div>
 
