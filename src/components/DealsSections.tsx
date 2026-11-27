@@ -35,7 +35,7 @@ export const DealsSections: React.FC = () => {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-stone-300 sm:text-base">
                 Five freshly grilled solo BBQ combos complete with naan, raita, special BBQ sauce,
-                and a chilled 350ml drink.
+                and a chilled 250ml drink.
               </p>
             </div>
             <div className="inline-flex items-center gap-3 self-start rounded-2xl border border-crimson-500/40 bg-crimson-600/15 px-5 py-3 sm:self-auto">

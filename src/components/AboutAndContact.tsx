@@ -223,19 +223,24 @@ export const AboutAndContact: React.FC = () => {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] max-w-lg overflow-auto rounded-2xl border border-white/15 bg-charcoal-900 p-3 shadow-2xl"
+              className="relative max-h-[90vh] max-w-2xl space-y-3 overflow-auto rounded-2xl border border-white/15 bg-charcoal-900 p-3 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setFlyerOpen(false)}
                 aria-label="Close original menu preview"
-                className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-charcoal-950/90 text-white hover:text-gold-400 cursor-pointer"
+                className="sticky float-right right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-charcoal-950/90 text-white hover:text-gold-400 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
               <img
-                src={BRAND_IMAGES.originalMenuFlyer}
-                alt="Original DESI CRAVINGS Restaurant Menu Flyer"
+                src={BRAND_IMAGES.originalMenuFront}
+                alt="DESI CRAVINGS Rate List and Per-Kg Menu"
+                className="w-full rounded-xl"
+              />
+              <img
+                src={BRAND_IMAGES.originalMenuDeals}
+                alt="DESI CRAVINGS Students, Friends, Family Deals and Satrangi Platter"
                 className="w-full rounded-xl"
               />
             </div>

@@ -3,7 +3,8 @@ import type { Deal, MenuCategory, MenuItem } from '../types/menu';
 export const BRAND_IMAGES = {
   heroFeast: '/src/assets/images/hero_desi_feast_1795725802315.jpg',
   aboutGrill: '/src/assets/images/about_charcoal_grill_1795725802493.jpg',
-  originalMenuFlyer: '/assets/aistudio/menu_dfba4b80.png',
+  originalMenuFront: '/assets/aistudio/menu_2_6c242b92.png',
+  originalMenuDeals: '/assets/aistudio/menu_1_fefed78d.png',
 };
 
 export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
@@ -16,9 +17,8 @@ export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
 ];
 
 /**
- * Source of truth: Uploaded DESI CRAVINGS original menu flyer.
- * Items marked with needsConfirmation have blurry/low-res text on the original flyer
- * and remain editable here without inventing unverified values.
+ * Source of truth: Uploaded DESI CRAVINGS printed menu pages
+ * (menu_2_6c242b92.png & menu_1_fefed78d.png).
  */
 export const MENU_ITEMS: MenuItem[] = [
   {
@@ -104,8 +104,6 @@ export const MENU_ITEMS: MenuItem[] = [
       'Charcoal-grilled marinated chicken nablets glazed in smoky BBQ seasoning, served hot off the seekh.',
     image: '/src/assets/images/food_nablet_1795725805686.jpg',
     spiceLevel: 'Medium',
-    needsConfirmation: true,
-    confirmationNote: 'Printed as "Nablet" / "Nablets" on the original flyer.',
   },
   {
     id: 'kabab-roll',
@@ -140,7 +138,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Tikka Shawarma',
     menuCategory: 'Tikka Shawarma',
     category: 'Shawarma',
-    price: 350,
+    price: 330,
     unit: 'Per Serving',
     description:
       'Spicy chicken tikka strips rolled in toasted flatbread with fiery red garlic sauce, pickled veggies, and onions.',
@@ -220,28 +218,26 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: 'Mild',
   },
   {
-    id: 'shapsata-roll',
-    name: 'Shapsata Roll',
-    menuCategory: 'Shapsata Roll',
+    id: 'shapaata-roll',
+    name: 'Shapaata Roll',
+    menuCategory: 'Shapaata Roll',
     category: 'Rolls & Paratha',
-    price: 650,
+    price: 550,
     unit: 'Per Roll',
     description:
-      'Jumbo signature Shapsata paratha roll generously loaded with double smoky BBQ chicken, herb cream sauce, and crisp salad.',
+      'Jumbo signature Shapaata paratha roll generously loaded with double smoky BBQ chicken, herb cream sauce, and crisp salad.',
     image: '/src/assets/images/food_shapsata_roll_1795725930631.jpg',
     spiceLevel: 'Medium',
-    needsConfirmation: true,
-    confirmationNote: 'Printed as "Shapsata Roll" on the Rate List.',
   },
   {
-    id: 'dhamaka-roll',
-    name: 'Dhamaka Roll',
-    menuCategory: 'Dhamaka Roll',
+    id: 'dhamaaka-roll',
+    name: 'Dhamaaka Roll',
+    menuCategory: 'Dhamaaka Roll',
     category: 'Rolls & Paratha',
     price: 650,
     unit: 'Per Roll',
     description:
-      'Fiery loaded paratha roll packed with spiced charcoal chicken, molten cheese, sliced jalapenos, and house chili sauce.',
+      'Fiery loaded Dhamaaka paratha roll packed with spiced charcoal chicken, molten cheese, sliced jalapenos, and house chili sauce.',
     image: '/src/assets/images/food_dhamaka_roll_1795725930683.jpg',
     spiceLevel: 'Spicy',
   },
@@ -250,83 +246,73 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Cheese Paratha Roll',
     menuCategory: 'Cheese Paratha Roll',
     category: 'Rolls & Paratha',
-    price: 500,
+    price: 300,
     unit: 'Per Roll',
     description:
       'Crispy, flaky golden-fried paratha stuffed with grilled chicken strips, oozing melted cheese, and fresh green chutney.',
     image: '/src/assets/images/food_cheese_paratha_roll_1795725931887.jpg',
     spiceLevel: 'Medium',
   },
-  // Left-side By-The-Kg Items from Original Menu (rates blurred in low-res source image, preserved as editable)
+  // Left-side By-The-Kg Items from Menu
   {
     id: 'kg-chicken-tikka-boti',
     name: 'Chicken Tikka Boti (1 Kg)',
     menuCategory: 'Chicken Tikka Boti / Kg',
     category: 'By The Kg',
-    price: null,
+    price: 1250,
     unit: 'Per Kg',
     description:
-      'Full 1 Kg family portion of spicy charcoal-grilled Chicken Tikka Boti. Rate from flyer oval pending confirmation.',
+      'Full 1 Kg family portion of spicy charcoal-grilled Chicken Tikka Boti prepared fresh over glowing coals.',
     image: '/src/assets/images/food_tikka_boti_1795725804124.jpg',
     spiceLevel: 'Spicy',
-    needsConfirmation: true,
-    confirmationNote: 'Kg price oval is blurred in the uploaded menu image; confirmed on WhatsApp.',
   },
   {
     id: 'kg-chicken-malai-boti',
     name: 'Chicken Malai Boti (1 Kg)',
     menuCategory: 'Chicken Malai Boti / Kg',
     category: 'By The Kg',
-    price: null,
+    price: 1450,
     unit: 'Per Kg',
     description:
-      'Full 1 Kg portion of tender creamy Chicken Malai Boti grilled fresh over coals. Rate pending confirmation.',
+      'Full 1 Kg portion of tender creamy Chicken Malai Boti marinated in cream and herbs, grilled over live coals.',
     image: '/src/assets/images/food_malai_boti_1795725804435.jpg',
     spiceLevel: 'Mild',
-    needsConfirmation: true,
-    confirmationNote: 'Kg price oval is blurred in the uploaded menu image; confirmed on WhatsApp.',
   },
   {
     id: 'kg-chicken-kabab',
     name: 'Chicken Kabab (1 Kg)',
     menuCategory: 'Chicken Kabab / Kg',
     category: 'By The Kg',
-    price: null,
+    price: 1250,
     unit: 'Per Kg',
     description:
-      'Full 1 Kg batch of freshly skewered charcoal Chicken Seekh Kabab. Rate pending confirmation.',
+      'Full 1 Kg batch of freshly skewered charcoal Chicken Seekh Kabab seasoned with green chilies and fresh coriander.',
     image: '/src/assets/images/food_chicken_kabab_1795725803620.jpg',
     spiceLevel: 'Medium',
-    needsConfirmation: true,
-    confirmationNote: 'Kg price oval is blurred in the uploaded menu image; confirmed on WhatsApp.',
   },
   {
     id: 'kg-fish',
     name: 'Fish (1 Kg)',
     menuCategory: 'Fish / Kg',
     category: 'By The Kg',
-    price: null,
+    price: 1199,
     unit: 'Per Kg',
     description:
-      'Authentic spiced Lahori charcoal-grilled Fish served by weight. Rate from flyer oval pending confirmation.',
+      'Authentic spiced Lahori charcoal-grilled Fish fillets served by the kilogram with lemon and tangy sauce.',
     image: '/src/assets/images/food_grilled_fish_1795725931929.jpg',
     spiceLevel: 'Medium',
-    needsConfirmation: true,
-    confirmationNote: 'Kg price oval is blurred in the uploaded menu image; confirmed on WhatsApp.',
   },
   {
     id: 'kg-beef-kabab',
     name: 'Beef Kabab (1 Kg)',
     menuCategory: 'Beef Kabab / Kg',
     category: 'By The Kg',
-    price: null,
+    price: 1599,
     unit: 'Per Kg',
     description:
-      'Full 1 Kg batch of smoky, rich Beef Seekh Kabab grilled over live charcoal. Rate pending confirmation.',
+      'Full 1 Kg batch of smoky, rich Beef Seekh Kabab grilled over live charcoal for gatherings and family feasts.',
     image: '/src/assets/images/food_beef_kabab_1795725803132.jpg',
     spiceLevel: 'Spicy',
-    needsConfirmation: true,
-    confirmationNote: 'Kg price oval is blurred in the uploaded menu image; confirmed on WhatsApp.',
   },
 ];
 
@@ -341,7 +327,7 @@ export const STUDENTS_DEALS: Deal[] = [
       { qty: '01', name: 'Chicken Kabab' },
       { qty: '01', name: 'Chicken Malai Boti' },
       { qty: '01', name: 'Nan' },
-      { qty: '350ml', name: 'Special Drink' },
+      { qty: '250ml', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
@@ -358,7 +344,7 @@ export const STUDENTS_DEALS: Deal[] = [
       { qty: '01', name: 'Chicken Kabab' },
       { qty: '01', name: 'Chicken Tikka' },
       { qty: '01', name: 'Nan' },
-      { qty: '350ml', name: 'Drink' },
+      { qty: '250ml', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
@@ -375,7 +361,7 @@ export const STUDENTS_DEALS: Deal[] = [
       { qty: '01', name: 'Chicken Kabab' },
       { qty: '01', name: 'Chicken Nablets' },
       { qty: '01', name: 'Nan' },
-      { qty: '350ml', name: 'Drink' },
+      { qty: '250ml', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
@@ -389,17 +375,15 @@ export const STUDENTS_DEALS: Deal[] = [
     title: 'Student Deal 4',
     price: 499,
     items: [
-      { qty: '01', name: 'Chicken Kabab', needsConfirmation: true },
+      { qty: '01', name: 'Beef Kabab' },
       { qty: '01', name: 'Chicken Nablets' },
       { qty: '01', name: 'Nan' },
-      { qty: '350ml', name: 'Drink' },
+      { qty: '250ml', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_student_4_1795726005002.jpg',
-    description: 'Solo BBQ box with kabab, nablets, naan, raita, BBQ sauce, and chilled drink.',
-    needsConfirmation: true,
-    confirmationNote: 'First line text in Deal 4 is slightly compressed on the flyer.',
+    description: 'Solo BBQ box with smoky Beef Kabab, Chicken Nablets, naan, raita, BBQ sauce, and 250ml drink.',
   },
   {
     id: 'student-deal-5',
@@ -410,12 +394,12 @@ export const STUDENTS_DEALS: Deal[] = [
     items: [
       { qty: '01', name: 'Chicken Leg Piece' },
       { qty: '01', name: 'Nan' },
-      { qty: '350ml', name: 'Drink' },
+      { qty: '250ml', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_student_5_1795725907079.jpg',
-    description: 'Whole smoky grilled Chicken Leg Piece served with tandoori naan, sauces, and drink.',
+    description: 'Whole smoky grilled Chicken Leg Piece served with tandoori naan, sauces, and 250ml drink.',
   },
 ];
 
@@ -430,13 +414,13 @@ export const FRIENDS_DEALS: Deal[] = [
       { qty: '02', name: 'Chicken Kabab' },
       { qty: '01', name: 'Malai Boti' },
       { qty: '01', name: 'Tikka' },
-      { qty: '01', name: 'Nan' },
+      { qty: '02', name: 'Nan' },
       { qty: '0.5L', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_friends_1_1795726006195.jpg',
-    description: 'Dual chicken kababs, creamy malai boti, and spicy tikka with a 0.5L bottle.',
+    description: 'Dual chicken kababs, creamy malai boti, spicy tikka, and two naans with a 0.5L bottle.',
   },
   {
     id: 'friends-deal-2',
@@ -448,14 +432,14 @@ export const FRIENDS_DEALS: Deal[] = [
       { qty: '01', name: 'Chicken Kabab' },
       { qty: '01', name: 'Beef Kabab' },
       { qty: '01', name: 'Malai Boti' },
-      { qty: '01', name: 'Nablets' },
+      { qty: '01', name: 'Nablet' },
       { qty: '02', name: 'Nan' },
       { qty: '0.5L', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_friends_2_1795725908042.jpg',
-    description: 'Mixed chicken and beef grill assortment with two naans and chilled 0.5L drink.',
+    description: 'Mixed chicken and beef grill assortment with nablet, two naans, and chilled 0.5L drink.',
   },
   {
     id: 'friends-deal-3',
@@ -464,16 +448,16 @@ export const FRIENDS_DEALS: Deal[] = [
     title: 'Friends Deal 3',
     price: 999,
     items: [
-      { qty: '03', name: 'Beef Kabab' },
+      { qty: '02', name: 'Beef Kabab' },
       { qty: '01', name: 'Tikka Boti' },
-      { qty: '01', name: 'Nablets' },
+      { qty: '01', name: 'Nablet' },
       { qty: '02', name: 'Nan' },
       { qty: '0.5L', name: 'Drink' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_friends_3_1795726005808.jpg',
-    description: 'Beef kabab lovers combo with 3 beef seekh kababs, tikka boti, nablets, and 2 naans.',
+    description: 'Beef kabab lovers combo with 2 beef seekh kababs, tikka boti, nablet, and 2 naans.',
   },
 ];
 
@@ -485,20 +469,18 @@ export const FAMILY_DEALS: Deal[] = [
     title: 'Family Deal',
     price: 1499,
     items: [
-      { qty: '01', name: 'Chicken Kabab' },
+      { qty: '03', name: 'Chicken Kabab' },
       { qty: '01', name: 'Chicken Piece' },
       { qty: '01', name: 'Tikka Boti Seekh' },
       { qty: '01', name: 'Malai Boti' },
-      { qty: '04', name: 'Nan', needsConfirmation: true },
+      { qty: '04', name: 'Nan' },
       { qty: '01', name: 'Drink 1L' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_family_1795725816766.jpg',
     description:
-      'Complete family BBQ dinner pairing a whole chicken piece with kabab, tikka, malai boti, naan, and a 1L drink.',
-    needsConfirmation: true,
-    confirmationNote: 'Nan quantity in Family Deal is slightly blurred on the flyer (shown as 04 / confirmable).',
+      'Complete family BBQ dinner pairing 3 Chicken Kababs, Chicken Piece, Tikka Boti Seekh, Malai Boti, 4 Naans, and a 1L drink.',
   },
   {
     id: 'super-family-deal',
@@ -508,18 +490,18 @@ export const FAMILY_DEALS: Deal[] = [
     price: 2599,
     items: [
       { qty: '04', name: 'Chicken Kabab' },
-      { qty: '0.5 Kg', name: 'Malai Boti' },
-      { qty: '0.5 Kg', name: 'Tikka Boti' },
+      { qty: '0.5Kg', name: 'Malai Boti' },
+      { qty: '0.5Kg', name: 'Tikka Boti' },
       { qty: '01', name: 'Chicken Piece' },
-      { qty: '02', name: 'Nablets' },
-      { qty: '02', name: 'Nan' },
+      { qty: '05', name: 'Nablets' },
+      { qty: '06', name: 'Nan' },
       { qty: '01', name: 'Drink 1.5L' },
       { qty: 'Included', name: 'Special BBQ Sauce' },
       { qty: 'Included', name: 'Raita' },
     ],
     image: '/src/assets/images/deal_super_family_1795726005753.jpg',
     description:
-      'Mega sharing spread featuring a full kilogram combined of Malai & Tikka Boti, 4 Chicken Kababs, Chicken Piece, Nablets, and a 1.5L drink.',
+      'Mega sharing spread featuring 0.5Kg Malai Boti, 0.5Kg Tikka Boti, 4 Chicken Kababs, Chicken Piece, 5 Nablets, 6 Naans, and a 1.5L drink.',
   },
 ];
 
@@ -531,13 +513,13 @@ export const SATRANGI_PLATTER: Deal = {
   price: 3999,
   items: [
     { qty: '01', name: 'Chicken Piece' },
-    { qty: '02', name: 'Chicken Chanap' },
+    { qty: '02', name: 'Chicken Chaanp' },
     { qty: '02', name: 'Chicken Kabab' },
     { qty: '02', name: 'Cheese Kabab' },
     { qty: '03', name: 'Beef Kabab' },
-    { qty: '0.5 Kg', name: 'Malai Boti' },
-    { qty: '0.5 Kg', name: 'Tikka Boti' },
-    { qty: '02', name: 'Nablets (Mabets)' },
+    { qty: '0.5 kg', name: 'Malai Boti' },
+    { qty: '0.5 Kg', name: 'Tikka boti' },
+    { qty: '02', name: 'Nablets' },
     { qty: '06', name: 'Nan' },
     { qty: '1.5L', name: 'Drink' },
     { qty: 'Included', name: 'Special BBQ Sauce' },
